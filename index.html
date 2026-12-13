@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Page skeleton. app.js fills the empty containers. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Color Engine</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Import map: lets plain browser modules load libraries by name, with no build step -->
+    <script type="importmap">
+      {
+        "imports": {
+          "culori": "https://cdn.jsdelivr.net/npm/culori@4.0.2/+esm",
+          "fflate": "https://cdn.jsdelivr.net/npm/fflate@0.8.4/+esm",
+          "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm"
+        }
+      }
+    </script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <!-- Controls: seed color, mood preset, shuffle, theme -->
+    <header>
+      <h1>Color Engine</h1>
+      <form id="seedForm">
+        <input id="seed" aria-label="Seed color" /><button>Generate</button>
+      </form>
+      <select id="preset" aria-label="Preset"></select>
+      <button id="shuffle">Shuffle</button
+      ><button id="theme">Light / dark</button>
+    </header>
+    <main>
+      <h2>Palette</h2>
+      <div id="palette" class="grid"></div>
+      <h2>Harmonies</h2>
+      <div id="harmony"></div>
+      <h2>Contrast</h2>
+      <select id="fg" aria-label="Text color"></select>
+      <select id="bg" aria-label="Background color"></select>
+      <button id="fix">Fix text color</button>
+      <div id="contrast"></div>
+      <h2>Gradients</h2>
+      <div id="gradients" class="grid"></div>
+      <h2>Download</h2>
+      <select id="format" aria-label="Format"></select>
+      <select id="scope" aria-label="Contents">
+        <option value="0">Everything</option>
+        <option value="1">Palette</option>
+        <option value="2">Contrast</option>
+        <option value="3">Gradients</option>
+      </select>
+      <select id="scale" aria-label="Image scale">
+        <option value="1">1x</option>
+        <option value="2">2x</option>
+      </select>
+      <button id="one">Download</button> <button id="all">All as ZIP</button>
+    </main>
+    <p id="msg" role="status"></p>
+  </body>
+</html>

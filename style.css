@@ -1,0 +1,78 @@
+/* Theme tokens: light by default */
+:root {
+  --bg: #fff;
+  --fg: #172033;
+  --line: #d8dbe2;
+  color-scheme: light;
+}
+/* Dark values, switched on by app.js */
+:root[data-mode="dark"] {
+  --bg: #14161c;
+  --fg: #eceef4;
+  --line: #353a46;
+  color-scheme: dark;
+}
+/* Base page: centered, readable column */
+body {
+  max-width: 960px;
+  margin: auto;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, sans-serif;
+}
+/* Header controls wrap on small screens */
+header,
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+/* Shared look for form controls */
+button,
+select,
+input {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+}
+/* Responsive card grid: as many columns as fit */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+/* One color role or gradient */
+.card {
+  display: grid;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+/* Large swatch pickers */
+.card > input[type="color"] {
+  width: 100%;
+  height: 64px;
+  padding: 0;
+}
+/* Harmony chips show their color as a thick edge */
+.chip {
+  margin: 0.2rem;
+  border: 0;
+  border-left: 1.5rem solid;
+}
+/* Contrast sample and gradient preview box */
+.preview {
+  min-height: 90px;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 1.4rem;
+}
+/* Status message stays visible at the bottom */
+#msg {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  padding: 0.5rem;
+}
